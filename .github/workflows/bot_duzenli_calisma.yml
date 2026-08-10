@@ -1,0 +1,33 @@
+name: Konser Botu Defilesi
+
+on:
+  workflow_dispatch: 
+  schedule:
+    - cron: '0 */4 * * *' 
+
+jobs:
+  podyum_kurulumu:
+    runs-on: ubuntu-latest
+    environment: KEYS
+
+    steps:
+      - name: Kodu Çıkar (Checkout)
+        uses: actions/checkout@v3
+
+      - name: Python Kurulumu
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.10'
+
+      - name: Gerekli Dosyaları Yükle
+        run: |
+          pip install -r requirements.txt
+          playwright install
+
+      - name: Botu Çalıştır
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
+          TICKETMASTER_API_SECRET: ${{ secrets.TICKETMASTER_API_SECRET }}
+          LASTFM_API_SECRET: ${{ secrets.LASTFM_API_SECRET }}
+        run: python main.py
