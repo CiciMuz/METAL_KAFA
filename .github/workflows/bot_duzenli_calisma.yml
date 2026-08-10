@@ -1,4 +1,4 @@
-name: Konser Botu Defilesi
+name: Konser Botu
 
 on:
   workflow_dispatch: 
@@ -6,7 +6,7 @@ on:
     - cron: '0 */4 * * *' 
 
 jobs:
-  podyum_kurulumu:
+  kurulum:
     runs-on: ubuntu-latest
     environment: KEYS
 
