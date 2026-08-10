@@ -1,0 +1,11 @@
+requests
+playwright
+beautifulsoup4
+spotipy
+geopy
+supabase
+cloudscraper
+curl_cffi
+httpx
+youtube-search-python
+python-dotenv
