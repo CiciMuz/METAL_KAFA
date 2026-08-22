@@ -71,7 +71,7 @@ foto_onbellek = {}
 # ----------------------------------------------------------------------------------------------------------------------------------------------------------
 
 def random_waiting_generator():
-    return random.uniform(10,20)
+    return random.uniform(7,13)
 
 
 def gecmis_konserleri_sil():
